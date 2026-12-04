@@ -18,14 +18,14 @@ class SetEtagTest extends TestCase
         });
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function middleware_sets_etag_header()
     {
         $response = $this->get('/_test/set-etag');
         $response->assertHeader('ETag', $value = null);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function etag_header_has_correct_value()
     {
         $value = '"'.md5($this->response).'"';

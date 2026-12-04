@@ -19,7 +19,7 @@ class IfNoneMatchTest extends TestCase
         });
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function get_request_status_200_with_none_matching_IfNoneMatch()
     {
         $noneMatch = '"'.md5($this->response.'NoneMatch').'"';
@@ -31,7 +31,7 @@ class IfNoneMatchTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function get_request_status_304_with_matching_IfNoneMatch()
     {
         $noneMatch = '"'.md5($this->response).'"';
@@ -43,7 +43,7 @@ class IfNoneMatchTest extends TestCase
         $response->assertStatus(304);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function get_request_status_200_with_matching_weaktag_if_weak_is_disabled_in_config()
     {
         Config::set('etagconditionals.if_none_match_weak', false);
@@ -56,7 +56,7 @@ class IfNoneMatchTest extends TestCase
         $response->assertStatus(200);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function get_request_status_304_with_matching_weaktag_if_weak_is_enabled_in_config()
     {
         Config::set('etagconditionals.if_none_match_weak', true);

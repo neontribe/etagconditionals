@@ -2,3 +2,13 @@
 vendor
 *.cache
 composer.lock
+/.junie/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+/.env
+/.env.*
+!/.env.example
+/coverage/
+/.phpunit.cache/
